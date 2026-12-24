@@ -499,4 +499,16 @@ No production support commitment or emergency-grade operational readiness is imp
 
 GoldenHours debugging must be reproducible, evidence-based, privacy-conscious and traceable. Investigate from the user action through the API, authorization, business rules, database transaction and resulting UI state. Use synthetic data, protect logs and secrets, preserve audit history, and verify fixes with targeted and regression tests.
 
-**A green screen or successful API response is not enough if the underlying workflow state is wrong.** The prototype must never trade privacy, authorization, data integrity or truthful emergency-status communication for a successful demonstration.
+---
+
+## 17. Phase 1 verification commands
+
+After a fix, run:
+
+```powershell
+uv run --locked --prerelease disallow ruff format --check .
+uv run --locked --prerelease disallow ruff check .
+uv run --locked --prerelease disallow mypy src
+uv run --locked --prerelease disallow pytest -v
+```
+

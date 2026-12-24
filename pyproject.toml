@@ -14,6 +14,7 @@ dependencies = [
     "sqlalchemy",
     "alembic",
     "psycopg[binary]",
+    "pydantic-settings",
 ]
 
 [dependency-groups]
@@ -21,8 +22,22 @@ dev = [
     "pytest",
     "httpx",
     "playwright",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
 ]
 
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+mypy_path = "src"
+warn_unused_configs = true
+ignore_missing_imports = true
+

@@ -1,4 +1,4 @@
-# GoldenHours — Testing Strategy
+# GoldenHours â€” Testing Strategy
 
 **Document status:** Draft for founder approval
 **Version:** 0.1
@@ -13,9 +13,17 @@ This canonical document is reserved for the GoldenHours testing strategy. Detail
 
 ## 2. Source documents
 
-- ARCHITECTURE.md — testing strategy and safety/security tests.
-- API.md — API test scenarios.
-- DEBUGGING.md — debugging verification and test-failure guidance.
+- ARCHITECTURE.md â€” testing strategy and safety/security tests.
+- API.md â€” API test scenarios.
+- DEBUGGING.md â€” debugging verification and test-failure guidance.
 
-No approved content has been removed; this file establishes the canonical location pending approved consolidation.
+---
+
+## 3. Phase 1 baseline checks
+
+- Format check: `uv run --locked --prerelease disallow ruff format --check .`
+- Lint: `uv run --locked --prerelease disallow ruff check .`
+- Type check: `uv run --locked --prerelease disallow mypy src`
+- Tests: `uv run --locked --prerelease disallow pytest -v`
+
 

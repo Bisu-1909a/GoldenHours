@@ -310,5 +310,25 @@ The local `.venv` has already been created using Python 3.12.10 and the approved
 
 ---
 
-**Document status:** Draft for approval.  
-**Next step:** Approve this guide, then finalize the technology decisions before writing executable installation commands or generating application code.
+---
+
+## 15. Phase 1 development tooling
+
+Approved baseline:
+
+- Ruff: `0.17.8`
+- mypy: `2.5.0`
+
+Commands:
+
+```powershell
+uv sync --locked --prerelease disallow
+uv run --locked --prerelease disallow ruff format --check .
+uv run --locked --prerelease disallow ruff check .
+uv run --locked --prerelease disallow mypy src
+uv run --locked --prerelease disallow pytest -v
+uv run --locked --prerelease disallow uvicorn goldenhours.main:app --reload
+```
+
+The application health endpoint remains `GET /health`. No database, authentication, templates, or business logic are included in this phase.
+
