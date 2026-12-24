@@ -2,7 +2,7 @@
 
 > **Status:** Draft for review  
 > **Project stage:** Documentation and planning  
-> **Important:** The core technology stack is approved. Exact compatible dependency versions, runtime versions and commands must still be verified before installation. Hosting, identity/OTP, speech, AI, maps, messaging and deployment providers remain undecided.
+> **Important:** The core technology stack is approved. Python 3.12.10, PostgreSQL 19.0 and `uv` are verified. Exact compatible package pins and the stable Python database-driver compatibility remain to be verified before installation. Hosting, identity/OTP, speech, AI, maps, messaging and deployment providers remain undecided.
 
 ## 1. Purpose
 
@@ -32,13 +32,16 @@ The project owner must approve the following before dependencies are installed o
 | Styling | CSS + Bootstrap | Approved |
 | Templates | Jinja2 | Approved |
 | Dynamic page updates | HTMX | Approved |
-| Backend | Python + FastAPI | Approved |
-| Database | PostgreSQL | Approved; server version/hosting mode to verify |
-| ORM and migrations | SQLAlchemy + Alembic | Approved |
+| Backend | Python + FastAPI | Approved; Python runtime 3.12.10 verified on Windows |
+| Database | PostgreSQL | Approved; PostgreSQL server 19.0 installed and connection verified |
+| ORM and migrations | SQLAlchemy + Alembic | Approved; stable Python driver compatibility with PostgreSQL 19.0 still to verify |
 | Backend tests | Pytest | Approved |
 | Browser tests | Playwright | Approved |
-| Dependency management | Python package manager and lockfile | Select and verify in this guide |
-| Runtime versions | Supported Python/PostgreSQL versions and compatible package pins | Verify before installation |
+| Dependency management | `uv` | Approved |
+| Project manifest | `pyproject.toml` | Approved |
+| Lockfile | `uv.lock` | Approved |
+| Virtual environment | `.venv` | Approved |
+| Runtime versions | Python 3.12.10 and PostgreSQL 19.0 | Verified; package pins still to verify |
 | Authentication | Demo authentication and production direction | Open; separate approval required |
 | Hosting/deployment | Provider and deployment target | Open; deferred |
 | External providers | Maps, OTP/SMS, speech, AI and notifications | Open; deferred |
@@ -206,6 +209,87 @@ Before this guide is used as an executable setup manual, update it with:
 - Expected successful output for the main verification steps.
 
 Every command must be tested in the intended development environment before being described as verified.
+
+## 13.1 Approved dependency manager and database driver verification
+
+### 13.1.1 Dependency manager: uv
+
+`uv` is the approved Python dependency manager for GoldenHours.
+
+Install `uv` on Windows PowerShell using the official command:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Verify the installation:
+
+```powershell
+uv --version
+```
+
+How `uv` manages the project:
+
+- `pyproject.toml` is the project manifest. It records project metadata, declared dependencies and tool configuration.
+- `uv.lock` is the lockfile produced by `uv`. It records the exact resolved dependency set for reproducible installs.
+- `.venv` is the local virtual environment created and used by `uv` for the project.
+
+Common `uv` commands are documented here as intended workflow commands. They are not claims that a project has already been initialized:
+
+```powershell
+uv init
+uv add <package>
+uv lock
+uv sync
+uv run <command>
+```
+
+No dependency pins are recorded in this document yet. Exact package versions and compatibility must be verified before they are added to `pyproject.toml` and `uv.lock`.
+
+### 13.1.2 Database driver verification
+
+PostgreSQL server 19.0 is installed and its connection has been verified. Python 3.12.10 is verified on Windows.
+
+The stable Python database driver for PostgreSQL with this runtime and server combination must still be verified before dependency installation. Do not assume a driver name or version, and do not claim compatibility until it has been checked against official documentation and tested in the local environment.
+
+## 13.2 Dependency compatibility and installation planning
+
+### 13.2.1 Approved baseline
+
+- Python runtime: 3.12.10.
+- PostgreSQL server: 19.0.
+- Dependency manager: `uv`.
+
+### 13.2.2 Proposed runtime dependencies
+
+The following Python packages are proposed for the approved stack. Exact version pins are intentionally not recorded until compatibility is verified and approved:
+
+- FastAPI
+- Uvicorn
+- Jinja2
+- SQLAlchemy
+- Alembic
+- Psycopg 3 with binary extra
+
+### 13.2.3 Proposed development dependencies
+
+The following Python packages are proposed for development and testing. Exact version pins are intentionally not recorded until compatibility is verified and approved:
+
+- Pytest
+- HTTPX
+- Playwright
+
+### 13.2.4 Database driver compatibility
+
+Psycopg 3.4 documentation confirms support for Python 3.11–3.15 and PostgreSQL 10–19. This supports the approved Python 3.12.10 and PostgreSQL 19.0 combination, but it does not by itself verify installation, connection behaviour, or production suitability in this repository. Stable package releases should be used; prereleases should be avoided.
+
+### 13.2.5 Lockfile and frontend technologies
+
+- `uv.lock` records the exact resolved dependency versions once dependencies are approved and installed through `uv`.
+- Bootstrap and HTMX are frontend technologies delivered to the browser. They are not Python dependencies and are not installed through `uv`.
+- Playwright browser installation is a separate setup step from Python package installation and is deferred until browser testing begins.
+
+The local `.venv` has already been created using Python 3.12.10 and the approved dependencies have been installed from `uv.lock`. No additional dependency installation is required for this baseline.
 
 ## 14. Related documents
 
